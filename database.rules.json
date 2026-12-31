@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "caseCollaboration": {
+      "cases": {
+        "fi143": {
+          "members": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid",
+              ".write": false
+            }
+          },
+          "pins": {
+            ".read": "auth != null && root.child('caseCollaboration/cases/fi143/members').child(auth.uid).exists()",
+            "$evidenceId": {
+              ".write": "auth != null && root.child('caseCollaboration/cases/fi143/members').child(auth.uid).exists()",
+              ".validate": "newData.val() == true"
+            }
+          },
+          "connections": {
+            ".read": "auth != null && root.child('caseCollaboration/cases/fi143/members').child(auth.uid).exists()",
+            "$connectionId": {
+              ".write": "auth != null && root.child('caseCollaboration/cases/fi143/members').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['a', 'b', 'note', 'createdBy', 'createdAt']) && newData.child('a').isNumber() && newData.child('b').isNumber() && newData.child('note').isString() && newData.child('createdBy').isString() && newData.child('createdAt').isNumber()"
+            }
+          },
+          "invites": {
+            ".read": false,
+            ".write": false
+          }
+        }
+      }
+    }
+  }
+}
